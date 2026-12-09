@@ -2,9 +2,11 @@
 
 CPSC 370 Agentic Scheduling Challenge · Team **JasonJeff** · Unit code `COPA` (Music, Dance, Theatre)
 
+**Team members:** Jeffrey Kraskouskas, Jason Wu Chen
+
 The agent exposes `run_agent(request: dict) -> dict` in `agent.py`, runs under the course repo's
 `student_kit/connect.py`, and handles `generate_schedule`, `evaluate_change` and `repair_schedule`
-(Protocol 1.0). This README is organized around the eight grading components.
+(Protocol 1.0). This README is organized around the eight grading components. The CSVs came from the course and are only necessary for rebuilding history_stats.json.
 
 ---
 
@@ -21,7 +23,7 @@ python student_kit/connect.py --unit COPA --team "JasonJeff" \
 
 # tests
 COPA_LLM=off python tests/run_tests.py                                 # team cases -> evaluation.json/.csv
-COPA_LLM=off python tests/run_provost_samples.py path/to/cpsc370_agentic_final   # 12 provost samples
+COPA_LLM=off python tests/run_provost_samples.py path/to/cpsc370_agentic_final   # 12 provost samples (tests/provost_samples/)
 python agent.py some_request.json                                      # run one request by hand
 ```
 
@@ -225,7 +227,8 @@ an API key.
 
 - `tests/cases/`: 6 team cases, each a documented JSON file with a description, categories and
   expected behavior. Run with `tests/run_tests.py`; results in `evaluation.json` / `evaluation.csv`.
-- `tests/run_provost_samples.py`: the 12 captured provost requests from the course repo, graded with
+- `tests/provost_samples/`: the 12 captured provost requests from the course repo (documented in its
+  README), run by `tests/run_provost_samples.py` and graded with
   the provost's own `check_response.py` plus our checker. Results in `tests/provost_samples_results.json`.
 
 | Spec requirement | Cases |
@@ -341,7 +344,7 @@ our own checker meant nothing until we tested against the coordinator's real req
 | Prompts, config, code, `requirements.txt` | `prompts/`, `config/`, `copa_core/`, `requirements.txt` |
 | Historical or derived data | `data/` (§1) |
 | README | this file |
-| `agent_design.md` (2–4 pages) | _TODO_ |
+| `agent_design.md` (2–4 pages) | `agent_design.md` |
 | ≥12 documented tests | `tests/` (§6) |
 | `evaluation.csv` / `.json` + Milestone 5 `metrics.json` | `evaluation.*`, `tests/provost_samples_results.json`, `metrics.json` |
 | Final reflection | §8 |

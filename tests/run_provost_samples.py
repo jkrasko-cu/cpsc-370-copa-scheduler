@@ -1,6 +1,9 @@
-"""Run the course repo's 12 captured provost requests through our agent and grade them.
+"""Run the 12 captured provost requests (copied into tests/provost_samples/) through our agent and grade them.
 
     python tests/run_provost_samples.py path/to/cpsc370_agentic_final
+
+The course-repo path is only needed for the provost's own interface checker
+(student_kit/check_response.py); without it, interface checking is skipped.
 
 For every input_samples/*.request.json this runs run_agent, then checks:
   * interface: the provost's own student_kit/check_response.py
@@ -29,23 +32,28 @@ from copa_core.model import build_problem                          # noqa: E402
 
 
 def main(course_repo: str):
-    repo = Path(course_repo)
-    checker = repo / "student_kit" / "check_response.py"
+    checker = Path(course_repo) / "student_kit" / "check_response.py" if course_repo else None
+    if checker is not None and not checker.exists():
+        print(f"warning: {checker} not found; skipping interface checks")
+        checker = None
     rows = []
-    for f in sorted(glob.glob(str(repo / "input_samples" / "*.request.json"))):
+    for f in sorted(glob.glob(str(ROOT / "tests" / "provost_samples" / "*.request.json"))):
         req = json.load(open(f))
         t0 = time.time()
         resp = run_agent(json.loads(json.dumps(req)))
         secs = round(time.time() - t0, 1)
-        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tmp:
-            json.dump(resp, tmp)
-        chk = subprocess.run([sys.executable, str(checker), f, tmp.name], capture_output=True, text=True)
-        os.unlink(tmp.name)
+        interface_ok = None
+        if checker:
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tmp:
+                json.dump(resp, tmp)
+            chk = subprocess.run([sys.executable, str(checker), f, tmp.name], capture_output=True, text=True)
+            os.unlink(tmp.name)
+            interface_ok = "interface OK" in chk.stdout + chk.stderr
         res = resp.get("result") or {}
         prob = build_problem(req["payload"])
         row = dict(sample=Path(f).name.replace(".request.json", ""), operation=req["operation"],
                    status=resp["status"], seconds=secs,
-                   interface_ok="interface OK" in chk.stdout + chk.stderr)
+                   interface_ok=interface_ok)
         if "schedule" in res:
             sched, _ = normalize_schedule(res["schedule"])
             row["hard_violations"] = len(check_schedule(prob, sched))
@@ -73,4 +81,4 @@ def main(course_repo: str):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "../cpsc370_agentic_final")
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
