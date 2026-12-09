@@ -249,17 +249,24 @@ an API key.
 | Alternative validity | ≥90% | **100%** (6 of 6 alternatives valid) |
 | Repair stability | lower is better | **0.0** unnecessary changes per repair |
 
-**Integration runs.** We completed the practice run (Milestone 5) and both graded runs on the
-instructor's provost. Numbers from `metrics.json`:
+**Integration runs.** We completed the Milestone 5 practice run and the Dec 3 graded integration run
+with no issues. On the Dec 8 final, our laptop couldn't reach the instructor's provost on the first run
+(a network connectivity problem, not an agent error), so we ran the agent from a different computer and
+completed the second run.
 
-| Metric | Milestone 5 practice | Graded run 1 | Final run |
-|---|---|---|---|
-| Interface compliance | _fill in_ | _fill in_ | _fill in_ |
-| Hard-constraint compliance | _fill in_ | _fill in_ | _fill in_ |
-| Task completion | _fill in_ | _fill in_ | _fill in_ |
-| Alternative validity | _fill in_ | _fill in_ | _fill in_ |
-| Repair stability | _fill in_ | _fill in_ | _fill in_ |
-| Silently dropped | _fill in_ | _fill in_ | _fill in_ |
+Milestone 5 practice run `run-20261111-005909` (the full file is `metrics.json` in the repo root; the
+other 10 units were played by reference agents). COPA's numbers:
+
+| Metric | Milestone 5 practice |
+|---|---|
+| Courses placed | 36 / 36 |
+| Interface compliance | 100% |
+| Hard-constraint compliance | 100% (0 violations) |
+| Task completion | 100% |
+| Alternative validity | n/a (no rejections needed) |
+| Repair stability | 0.0 (Wednesday blackout: 2 changes needed, 2 made) |
+| Timeouts / silently dropped | 0 / 0 |
+| Average latency | 5.3 s |
 
 **Evidence of iteration:**
 - Alternative explanations originally said "keeps a preferred pattern" even for costly options. They
@@ -281,7 +288,8 @@ instructor's provost. Numbers from `metrics.json`:
 - **Timeouts:** the slowest provost sample took 8.5 s and the 217-meeting case about 24 s, against
   limits of 180 s (generate and repair) and 60 s (evaluate).
 - 100% interface compliance on all 12 provost samples using the provost's own checker. The agent
-  connected and completed the practice run and both graded integration runs.
+  connected and completed the Milestone 5 practice run, the Dec 3 graded run, and the Dec 8 final
+  (from a second computer after a network problem on the first run).
 
 ---
 
@@ -335,5 +343,5 @@ our own checker meant nothing until we tested against the coordinator's real req
 | README | this file |
 | `agent_design.md` (2–4 pages) | _TODO_ |
 | ≥12 documented tests | `tests/` (§6) |
-| `evaluation.csv` / `.json` + Milestone 5 `metrics.json` | `evaluation.*`, `tests/provost_samples_results.json`; add `metrics.json` |
+| `evaluation.csv` / `.json` + Milestone 5 `metrics.json` | `evaluation.*`, `tests/provost_samples_results.json`, `metrics.json` |
 | Final reflection | §8 |
