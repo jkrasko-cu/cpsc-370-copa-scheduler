@@ -112,6 +112,7 @@ class Room:
     id: str
     capacity: int
     features: set
+    shared: bool = False
 
 
 @dataclass
@@ -289,7 +290,8 @@ def build_problem(payload: dict) -> Problem:
         if rid in rooms:
             warnings.append(f"duplicate room id {rid}; keeping the first")
             continue
-        rooms[rid] = Room(rid, int(r.get("capacity") or 0), {str(f).lower() for f in _as_list(r.get("features"))})
+        rooms[rid] = Room(rid, int(r.get("capacity") or 0), {str(f).lower() for f in _as_list(r.get("features"))},
+                          bool(r.get("shared")))
 
     courses = {}
     for c in payload["courses"]:
@@ -328,7 +330,18 @@ def build_problem(payload: dict) -> Problem:
         faculty_pref.setdefault(iid, set()).update(x for x in _as_list(fc.get("preferred_times")) if x in timeslots)
 
     blocks, unparsed = [], []
+    for r in payload["rooms"]:
+        for ref in _as_list(r.get("unavailable_times")):
+            iv = _interval_from_ref(ref, timeslots)
+            if iv is None:
+                warnings.append(f"room {r['room_id']}: unavailable time {ref!r} not understood; ignored")
+            else:
+                blocks.append(Block("room", r["room_id"], iv, "room unavailable"))
+    cross_lists = []
     for gc in payload.get("global_constraints") or []:
+        if isinstance(gc, dict) and str(gc.get("type", "")).lower() == "cross_list_match":
+            cross_lists.append(gc)   # provost aligns these afterwards via evaluate_change / course_must_move
+            continue
         b, err = parse_global_constraint(gc, timeslots)
         if err:
             unparsed.append(gc)
@@ -336,5 +349,6 @@ def build_problem(payload: dict) -> Problem:
 
     prob = Problem(courses, timeslots, rooms, faculty_unavail, faculty_pref, blocks, warnings)
     prob.unparsed_constraints = unparsed
+    prob.cross_lists = cross_lists
     prob.raw_payload = payload
     return prob

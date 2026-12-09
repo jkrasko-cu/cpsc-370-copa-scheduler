@@ -51,6 +51,7 @@ def terms(prob: Problem, cid: str, tid: str, rid: str) -> dict:
         "early_morning": float(t.start < parse_time(w["early_morning_before"])),
         "late_evening": float(t.end > parse_time(w["late_evening_after"])),
         "friday": float("F" in t.days),
+        "shared_room": float(r.shared),
         "wasted_capacity": max(0.0, 1.0 - c.enrollment / r.capacity) if r.capacity else 0.0,
         "_has_history": bool(h),
     }

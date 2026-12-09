@@ -10,6 +10,7 @@
   "late_evening": -1.0,
   "friday": -0.5,
   "wasted_capacity": -1.5,
+  "shared_room": -0.75,
   "early_morning_before": "09:00",
   "late_evening_after": "19:00",
 

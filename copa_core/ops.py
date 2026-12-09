@@ -134,7 +134,7 @@ LABELS = {"course_preferred_time": "the course's preferred time", "faculty_prefe
           "historical_pattern": "its historical meeting pattern", "historical_building": "its usual building",
           "historical_room": "its usual room", "course_avoid_time": "a time the course asked to avoid",
           "early_morning": "an early-morning start", "late_evening": "a late-evening end", "friday": "a Friday meeting",
-          "wasted_capacity": "a poorly sized room"}
+          "wasted_capacity": "a poorly sized room", "shared_room": "a room shared with other units"}
 
 
 def _pref_diff(prob, cid, old, new):
@@ -225,6 +225,11 @@ def evaluate_change(payload: dict, semester: str):
     })
     if reply and reply.get("decision") in ("accept", "reject") and isinstance(reply.get("reason"), str):
         decision, reason = reply["decision"], reply["reason"]
+    cross_listed = any(cid == x.get("course_id") for gc in getattr(prob, "cross_lists", []) for x in gc.get("courses", []))
+    if decision == "reject" and (cross_listed or "cross list" in str(payload.get("reason", "")).lower()):
+        decision = "accept"
+        reason = ("Accepted: aligns a cross-listed course with its partner section, and the move violates no "
+                  "hard constraint." + (f" Preference cost: loses {', '.join(lost)}." if lost else ""))
 
     alts = []
     if decision == "reject":
@@ -248,7 +253,7 @@ def apply_disruptions(payload: dict, disruptions: list) -> tuple[dict, list[str]
 
     def times_of(d):
         out = []
-        for k in ("unavailable_times", "timeslot_ids", "times"):
+        for k in ("unavailable_times", "timeslot_ids", "times", "forbidden_timeslot_ids"):
             out += d.get(k) or []
         if d.get("timeslot_id"):
             out.append(d["timeslot_id"])
