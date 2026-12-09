@@ -1,0 +1,132 @@
+[
+ {
+  "sample": "01_generate_schedule",
+  "operation": "generate_schedule",
+  "status": "completed",
+  "seconds": 2.0,
+  "interface_ok": true,
+  "hard_violations": 0,
+  "unresolved": 0
+ },
+ {
+  "sample": "02_evaluate_change_shared_room",
+  "operation": "evaluate_change",
+  "status": "completed",
+  "seconds": 0.0,
+  "interface_ok": true,
+  "decision": "accept",
+  "impact_score": 0.1,
+  "alternatives": 0,
+  "alternatives_valid": 0
+ },
+ {
+  "sample": "03_evaluate_change_shared_instructor",
+  "operation": "evaluate_change",
+  "status": "completed",
+  "seconds": 0.0,
+  "interface_ok": true,
+  "decision": "accept",
+  "impact_score": 0.2,
+  "alternatives": 0,
+  "alternatives_valid": 0
+ },
+ {
+  "sample": "04_evaluate_change_cross_list_mismatch",
+  "operation": "evaluate_change",
+  "status": "completed",
+  "seconds": 0.0,
+  "interface_ok": true,
+  "decision": "accept",
+  "impact_score": 0.2,
+  "alternatives": 0,
+  "alternatives_valid": 0
+ },
+ {
+  "sample": "05_evaluate_change_rejected_with_alternatives",
+  "operation": "evaluate_change",
+  "status": "completed",
+  "seconds": 0.0,
+  "interface_ok": true,
+  "decision": "reject",
+  "impact_score": 0.884,
+  "alternatives": 3,
+  "alternatives_valid": 3
+ },
+ {
+  "sample": "06_repair_room_unavailable",
+  "operation": "repair_schedule",
+  "status": "completed",
+  "seconds": 0.9,
+  "interface_ok": true,
+  "hard_violations": 0,
+  "unresolved": 0,
+  "change_count": 15,
+  "unnecessary_changes": 0
+ },
+ {
+  "sample": "07_repair_enrollment_change",
+  "operation": "repair_schedule",
+  "status": "completed",
+  "seconds": 1.7,
+  "interface_ok": true,
+  "hard_violations": 0,
+  "unresolved": 0,
+  "change_count": 1,
+  "unnecessary_changes": 0
+ },
+ {
+  "sample": "08_repair_faculty_unavailable",
+  "operation": "repair_schedule",
+  "status": "completed",
+  "seconds": 5.1,
+  "interface_ok": true,
+  "hard_violations": 0,
+  "unresolved": 0,
+  "change_count": 1,
+  "unnecessary_changes": 0
+ },
+ {
+  "sample": "09_repair_blackout",
+  "operation": "repair_schedule",
+  "status": "completed",
+  "seconds": 0.7,
+  "interface_ok": true,
+  "hard_violations": 0,
+  "unresolved": 0,
+  "change_count": 2,
+  "unnecessary_changes": 0
+ },
+ {
+  "sample": "10_repair_room_capacity_change",
+  "operation": "repair_schedule",
+  "status": "completed",
+  "seconds": 7.6,
+  "interface_ok": true,
+  "hard_violations": 0,
+  "unresolved": 0,
+  "change_count": 4,
+  "unnecessary_changes": 0
+ },
+ {
+  "sample": "11_repair_escalation_room_reservation",
+  "operation": "repair_schedule",
+  "status": "completed",
+  "seconds": 7.0,
+  "interface_ok": true,
+  "hard_violations": 0,
+  "unresolved": 0,
+  "change_count": 1,
+  "unnecessary_changes": 0
+ },
+ {
+  "sample": "12_repair_escalation_course_must_move",
+  "operation": "repair_schedule",
+  "status": "completed",
+  "seconds": 8.5,
+  "interface_ok": true,
+  "hard_violations": 0,
+  "unresolved": 0,
+  "change_count": 2,
+  "unnecessary_changes": 0
+ }
+]
