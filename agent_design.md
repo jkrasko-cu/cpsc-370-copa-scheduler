@@ -2,7 +2,7 @@
 
 CPSC 370 Agentic Scheduling Challenge - Team JasonJeff
 
-**Team members:** _your full name_, _partner's full name_
+**Team members:** Jeffrey Kraskouskas, Jason Wu Chen
 
 ---
 
@@ -120,8 +120,9 @@ Each preference gives a number roughly between -1 and 1, multiplied by its weigh
 - **We use it, but only as a soft preference.** History can make a valid option more attractive. It can
   never make an invalid option valid, or forbid a valid one. The spec agrees: history is "evidence of
   prior practice, not authoritative requirements."
-- **Source:** the Chapman registrar exports provided with the course (`data/Fall2026.csv`,
-  `data/Spring2026.csv`).
+- **Source:** the Chapman registrar exports provided with the course (`Fall2026.csv`, `Spring2026.csv`).
+  They contain real instructor names, so they aren't in the repo. Only the derived, name-free
+  `data/history_stats.json` is included, and it's the only data file the agent reads.
 - **Processing:** `data/build_data.py`.
   - Keeps only COPA, non-cancelled, on-campus sections with a real meeting time.
   - **Excludes** private lessons and coaching (they have no room in the data), `OFF CAMPUS`, and
@@ -230,13 +231,7 @@ prompt." An LLM asked to "be careful" will eventually double-book a room. A solv
 
 ---
 
-## 8. Known limitations
+## 8. Evaluation and reflection
 
-- Alternatives never rearrange a second COPA course to make room.
-- Per-instructor rules like "max N classes per day" or "break between classes" aren't modeled.
-- Room features in our *own* CSV-derived practice data are inferred from building use. At runtime the
-  provost's features are used.
-- On very large inputs the solver may stop at 20 s with a valid but not optimal schedule.
-- LLM wording is never auto-checked. Decisions are validated, but explanations need a human read.
-
----
+- **Test suites, metrics, results and integration runs:** [`EVALUATION.md`](EVALUATION.md).
+- **The failure mode we found, other lessons, and known limitations:** [`REFLECTION.md`](REFLECTION.md).
