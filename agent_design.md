@@ -134,6 +134,19 @@ Each preference gives a number roughly between -1 and 1, multiplied by its weigh
 - **Why keyed by course, not instructor:** the provost replaces instructor names with random `FAC-` IDs,
   so instructor history couldn't be matched to them anyway. Course codes stay the same across terms.
 - **Privacy:** instructor IDs in our own practice data are anonymized before anything could reach an LLM.
+- **Limitations:**
+  - Only two terms of history (Spring and Fall 2026), so patterns for rarely offered courses rest on
+    one or two data points.
+  - Registrar meeting times don't line up with the provost's 29-slot grid, so we match approximately
+    (same days, length within 10 min, start within 60 min) rather than exactly.
+  - Courses new to COPA, or renumbered, have no history and get no historical preference.
+  - Private lessons and coaching were excluded (no room in the data), so the history says nothing
+    about them.
+  - Our `practice_fall2026` test case is built from the same Fall 2026 data the history comes from,
+    so on that case the agent is partly matching patterns it already knows.
+  - The provost's envelope already encodes some history (course and instructor `preferred_times`),
+    so our history partly overlaps with it rather than adding independent evidence.
+
 
 ---
 
